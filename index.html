@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- Responsividade -->
+  <title>Lista da Limpeza - Turma A2, 11ª Classe</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 text-gray-800">
+
+  <div class="max-w-4xl mx-auto py-6 px-4 sm:px-6 lg:px-8">
+    <h1 class="text-2xl sm:text-3xl font-bold text-center mb-6">
+      Lista da Limpeza - Turma A2, 11ª Classe
+    </h1>
+
+    <!-- Botões para alternar dias -->
+    <div class="grid grid-cols-2 sm:flex sm:justify-center gap-3 mb-6">
+      <button onclick="showDay('segunda')" class="w-full sm:w-auto px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 text-sm sm:text-base">Segunda-feira</button>
+      <button onclick="showDay('terca')" class="w-full sm:w-auto px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 text-sm sm:text-base">Terça-feira</button>
+      <button onclick="showDay('quinta')" class="w-full sm:w-auto px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 text-sm sm:text-base">Quinta-feira</button>
+      <button onclick="showDay('sexta')" class="w-full sm:w-auto px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 text-sm sm:text-base">Sexta-feira</button>
+    </div>
+
+    <!-- Área de conteúdo -->
+    <div id="content" class="bg-white shadow-lg rounded-2xl p-4 sm:p-6">
+      <!-- O conteúdo será carregado aqui -->
+    </div>
+
+    <!-- Aviso de regras -->
+    <div class="mt-6 p-4 bg-yellow-100 border-l-4 border-yellow-500 rounded-lg text-sm sm:text-base">
+      <h3 class="text-base sm:text-lg font-semibold mb-1">⚠️ Nota Importante</h3>
+      <p class="text-gray-700">
+        O regulamento interno da sala está a ser elaborado.  
+        Fiquem atentos a possíveis alterações nesta página.
+      </p>
+    </div>
+  </div>
+
+<script>
+  const dias = {
+    segunda: [
+      "Nº 1 Aércio Zangui",
+      "Nº 2 Antonia Miranda",
+      "Nº 3 Benedito Chipandeca",
+      "Nº 4 Celmira Pinto",
+      "Nº 5 Cesário Mussolo",
+      "Nº 6 Daniel Correia",
+      "Nº 7 Eduane Distinto",
+      "Nº 8 Emanuel Francisco",
+      "Nº 9 Emanuela Mazembi"
+    ],
+    terca: [
+      "Nº 10 Evanessa António",
+      "Nº 11 Francisco João",
+      "Nº 12 Gabriel Pires",
+      "Nº 13 Gabriel Tayengo",
+      "Nº 14 Gideão Mugiba",
+      "Nº 15 Gomes Teca",
+      "Nº 16 Jaime Manuel Luís",
+      "Nº 17 Joana Fernando",
+      "Nº 18 João Miguel"
+    ],
+    quinta: [
+      "Nº 19 João Daniel Manuel",
+      "Nº 20 João Kassinda",
+      "Nº 21 Jorge Tita",
+      "Nº 22 Josué Gabriel",
+      "Nº 23 Júlio Capingana",
+      "Nº 24 Ladison Domingos",
+      "Nº 25 Lukeny António",
+      "Nº 26 Manuel Satumba",
+      "Nº 27 Moisés Joaquim"
+    ],
+    sexta: [
+      "Nº 28 Osvaldo Dias",
+      "Nº 29 Paulo Kondani",
+      "Nº 30 Pedro Martins",
+      "Nº 31 Queiroga Ferraz",
+      "Nº 32 Thárcio Gonçalves",
+      "Nº 33 Vicente Alberto",
+      "Nº 34 Vivalda Gaspar",
+      "Nº 35 Viviane Ambrósio"
+    ]
+  };
+
+  function showDay(dia) {
+    const nomes = dias[dia]
+      .map(aluno => `<li class="py-2 border-b text-sm sm:text-base">${aluno}</li>`)
+      .join("");
+    document.getElementById("content").innerHTML = `
+      <h2 class="text-xl sm:text-2xl font-semibold mb-3">📅 ${formatDia(dia)}</h2>
+      <ul class="divide-y">${nomes}</ul>
+    `;
+  }
+
+  function formatDia(dia) {
+    switch (dia) {
+      case "segunda": return "Segunda-feira";
+      case "terca": return "Terça-feira";
+      case "quinta": return "Quinta-feira";
+      case "sexta": return "Sexta-feira";
+      default: return dia;
+    }
+  }
+
+  // Mostrar segunda-feira ao abrir
+  showDay("segunda");
+</script>
+
+</body>
+</html>
